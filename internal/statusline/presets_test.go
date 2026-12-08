@@ -22,3 +22,13 @@ func TestGatewayPreset(t *testing.T) {
 		t.Fatalf("PresetNames = %v, want gateway last", PresetNames)
 	}
 }
+
+func TestPlanPresetShowsAccountBeforeFolder(t *testing.T) {
+	first := planPreset().Lines[0].Components
+	if len(first) < 2 || first[0] != "account" || first[1] != "cwd" {
+		t.Fatalf("primeira linha do plan = %v, want account antes de cwd", first)
+	}
+	if Get("account") == nil {
+		t.Fatal("component account nao registrado")
+	}
+}

@@ -51,6 +51,7 @@ type ComponentMeta struct {
 
 // componentMetas catalogo manual — fonte de verdade pra UI.
 var componentMetas = map[string]ComponentMeta{
+	"account":        {Name: "account", Label: "Conta", Category: "system", Description: "Conta do Claude Code logada: organização (Familhão) ou pessoal, pra quem alterna perfis com CLAUDE_CONFIG_DIR"},
 	"cwd":            {Name: "cwd", Label: "Pasta atual", Category: "path", Description: "Caminho da pasta encurtado com ~"},
 	"git":            {Name: "git", Label: "Git branch", Category: "git", Description: "Branch + dirty marker (✱) + ahead/behind"},
 	"model":          {Name: "model", Label: "Modelo", Category: "model", Description: "Display name do modelo atual"},
