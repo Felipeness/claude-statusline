@@ -265,15 +265,22 @@ func isGitRepo(dir string) bool {
 	return false
 }
 
+// gitCommand monta um git read-only quanto a locks: sem GIT_OPTIONAL_LOCKS=0,
+// um `git status` morto por timeout deixa .git/index.lock orfao.
+func gitCommand(ctx context.Context, dir string, args ...string) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, "git", args...)
+	cmd.Dir = dir
+	cmd.Env = append(os.Environ(), "GIT_OPTIONAL_LOCKS=0")
+	return cmd
+}
+
 func runGit(dir string, timeout time.Duration, args ...string) (string, error) {
 	// CommandContext mata o processo com seguranca quando o prazo estoura —
 	// sem a race do Kill manual, em que cmd.Process ainda era nil se o git
 	// nao tinha nascido (startup lento no Windows) e o Kill batia em ponteiro nulo.
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, "git", args...)
-	cmd.Dir = dir
-	out, err := cmd.Output()
+	out, err := gitCommand(ctx, dir, args...).Output()
 	if ctx.Err() == context.DeadlineExceeded {
 		return "", fmt.Errorf("git timeout after %s", timeout)
 	}
