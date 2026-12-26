@@ -9,7 +9,7 @@ import (
 )
 
 func TestGitCommandDisablesOptionalLocks(t *testing.T) {
-	cmd := gitCommand(t.TempDir(), "status", "--porcelain")
+	cmd := gitCommand(t.Context(), t.TempDir(), "status", "--porcelain")
 	if !slices.Contains(cmd.Env, "GIT_OPTIONAL_LOCKS=0") {
 		t.Fatalf("env sem GIT_OPTIONAL_LOCKS=0: %v", cmd.Env)
 	}
